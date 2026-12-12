@@ -16,6 +16,10 @@ jobs:
           unzip -q "visuals claude.zip" -d unpacked
           PROJ=$(dirname "$(find unpacked -name build.gradle | head -1)")
           echo "PROJ=$PROJ" >> $GITHUB_ENV
+      - name: исправить build.gradle
+        working-directory: ${{ env.PROJ }}
+        run: |
+          sed -i '/splitEnvironmentSourceSets/d; /sourceSet sourceSets.client/d' build.gradle
       - name: собрать
         working-directory: ${{ env.PROJ }}
         run: |
